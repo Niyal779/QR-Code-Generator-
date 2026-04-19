@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QR Code Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>QR Code Generator</h1>
+    <p>Turn any link, text, or data into a scannable QR code instantly.</p>
+  </header>
+
+  <main>
+    <div class="card">
+
+      <div class="left">
+
+        <div>
+          <label for="qr-input">Your Text or URL</label>
+          <textarea id="qr-input" placeholder="https://example.com or any text…"></textarea>
+        </div>
+
+        <div class="options-row">
+          <div class="option-group">
+            <label for="qr-size">Size (px)</label>
+            <input type="number" id="qr-size" value="200" min="100" max="400" step="10"/>
+          </div>
+          <div class="option-group">
+            <label for="qr-error">Error Correction</label>
+            <select id="qr-error">
+              <option value="L">Low (L)</option>
+              <option value="M" selected>Medium (M)</option>
+              <option value="Q">Quartile (Q)</option>
+              <option value="H">High (H)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="color-row">
+          <div>
+            <label>Dark Color</label>
+            <div class="color-wrap" onclick="document.getElementById('dark-color').click()">
+              <input type="color" id="dark-color" value="#000000"/>
+              <span id="dark-label">#000000</span>
+            </div>
+          </div>
+          <div>
+            <label>Light Color</label>
+            <div class="color-wrap" onclick="document.getElementById('light-color').click()">
+              <input type="color" id="light-color" value="#ffffff"/>
+              <span id="light-label">#ffffff</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-generate" onclick="generateQR()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3zM17 17h3v3h-3zM14 20h3"/>
+          </svg>
+          Generate QR Code
+        </button>
+
+      </div>
+
+      <div class="right">
+        <div class="qr-box" id="qr-box">
+          <div class="qr-placeholder" id="qr-placeholder">
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.4">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <path d="M14 14h3v3h-3zM17 17h3v3h-3zM14 20h3"/>
+            </svg>
+            <span>QR appears here</span>
+          </div>
+          <div id="qrcode" style="display:none;"></div>
+        </div>
+
+        <button class="btn-download" id="btn-dl" onclick="downloadQR()" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download PNG
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-divider"></div>
+    <div class="footer-inner">
+      <p class="footer-text">
+        Developed by <a href="https://www.facebook.com/niyalrahaman" target="_blank" rel="noopener noreferrer" class="footer-name-link">Niyal Rahaman</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
